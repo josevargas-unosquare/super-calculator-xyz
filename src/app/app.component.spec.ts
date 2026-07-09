@@ -228,4 +228,22 @@ describe('AppComponent (Calculator)', () => {
     pending('Student exercise — implement pressPercent() first, then write this test');
   });
 
+  // ─── EXERCISE 3 — toggleTheme() ───────────────────────────────────────────────
+
+  // ✅ The theme-toggle button must exist in the rendered HTML
+  it('should have a theme-toggle button in the template', () => {
+    const btn: HTMLButtonElement =
+      fixture.nativeElement.querySelector('button.theme-toggle');
+    expect(btn).toBeTruthy();
+  });
+
+  // ✅ Calling toggleTheme() should flip isLightMode between false and true
+  it('toggleTheme() should flip isLightMode', () => {
+    expect(component.isLightMode).toBe(false);
+    component.toggleTheme();
+    expect(component.isLightMode).toBe(true);
+    component.toggleTheme();
+    expect(component.isLightMode).toBe(false);
+  });
+
 });
